@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>L Unblocked Games - Christmas Edition 🎄</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>🎄 L Unblocked Games 🎅</h1>
+    <div class="subtitle">Merry Christmas — play without limits. Admin console included.</div>
+  </header>
+
+  <div class="container">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="switchTab('games')">🎮 Games</button>
+      <button class="tab-btn" onclick="switchTab('unblocker')">🔓 Unblocker</button>
+      <button class="tab-btn" onclick="showDevLogin()">👨‍💻 Dev</button>
+    </div>
+
+    <!-- Games tab -->
+    <div id="games-tab" class="tab-content">
+      <div class="stats">
+        <div class="stat-number" id="gameCount">0</div>
+        <div style="color:#FFD700;">Games Available</div>
+      </div>
+
+      <input id="searchBar" placeholder="🔍 Search for games (title, source, category)..." oninput="filterGames()" />
+
+      <div class="filter-buttons" id="filterButtons">
+        <button class="filter-btn active" data-cat="all" onclick="filterByCategory('all', this)">All Games</button>
+        <button class="filter-btn" data-cat="trending" onclick="filterByCategory('trending', this)">🔥 Trending</button>
+        <button class="filter-btn" data-cat="action" onclick="filterByCategory('action', this)">⚔️ Action</button>
+        <button class="filter-btn" data-cat="racing" onclick="filterByCategory('racing', this)">🏎️ Racing</button>
+        <button class="filter-btn" data-cat="sports" onclick="filterByCategory('sports', this)">⚽ Sports</button>
+        <button class="filter-btn" data-cat="puzzle" onclick="filterByCategory('puzzle', this)">🧩 Puzzle</button>
+        <button class="filter-btn" data-cat="io" onclick="filterByCategory('io', this)">🌐 .IO</button>
+        <button class="filter-btn" data-cat="shooting" onclick="filterByCategory('shooting', this)">🔫 Shooting</button>
+      </div>
+
+      <div id="gamesContainer"></div>
+    </div>
+
+    <!-- Unblocker -->
+    <div id="unblocker-tab" class="tab-content" style="display:none">
+      <div class="unblocker-card">
+        <h3 style="color:#FFD700;margin-bottom:8px">🔓 Website Unblocker</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <input id="proxyUrl" placeholder="youtube.com, discord.com, reddit.com" style="flex:1;padding:10px;border-radius:8px;border:2px solid #FFD700;background:rgba(0,0,0,0.12);color:#fff" onkeypress="if(event.key==='Enter') loadProxy()" />
+          <button class="tab-btn" style="padding:10px 14px" onclick="loadProxy()">🚀 Go</button>
+        </div>
+        <div style="margin-bottom:8px;color:#FFD700;">Quick: 
+          <button class="filter-btn" onclick="loadProxySuggestion('youtube.com')">YouTube</button>
+          <button class="filter-btn" onclick="loadProxySuggestion('discord.com')">Discord</button>
+          <button class="filter-btn" onclick="loadProxySuggestion('reddit.com')">Reddit</button>
+          <button class="filter-btn" onclick="loadProxySuggestion('twitch.tv')">Twitch</button>
+        </div>
+
+        <div id="proxyStatus" style="text-align:center;padding:8px;color:#FFD700;">Status: idle</div>
+        <iframe id="proxyFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+        <div id="proxyMessage" style="text-align:center;padding:24px;color:#FFD700;">🎄 Enter a URL above to get started 🎄</div>
+      </div>
+    </div>
+
+    <!-- Developer tab (protected) -->
+    <div id="developer-tab" class="tab-content" style="display:none">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+        <div style="flex:1;min-width:150px;padding:12px;border-radius:8px;border:2px solid #FFD700;background:rgba(0,0,0,0.05)">
+          <div id="totalVisits" style="font-weight:800;font-size:1.2rem">0</div>
+          <div style="color:#FFD700">Total Visits</div>
+        </div>
+        <div style="flex:1;min-width:150px;padding:12px;border-radius:8px;border:2px solid #FFD700;background:rgba(0,0,0,0.05)">
+          <div id="gamesPlayed" style="font-weight:800;font-size:1.2rem">0</div>
+          <div style="color:#FFD700">Games Played</div>
+        </div>
+        <div style="flex:1;min-width:150px;padding:12px;border-radius:8px;border:2px solid #FFD700;background:rgba(0,0,0,0.05)">
+          <div id="uptime" style="font-weight:800;font-size:1.2rem">0s</div>
+          <div style="color:#FFD700">Uptime</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px">
+        <div style="font-weight:800;color:#FFD700;margin-bottom:8px">💬 COMMAND CONSOLE</div>
+        <div id="liveConsole" class="dev-console">&gt; Developer console ready. Type "help" for commands.</div>
+        <div class="terminal-input">
+          <input id="terminalCommand" placeholder="Enter command..." onkeypress="if(event.key==='Enter') executeCommand()" />
+          <button class="tab-btn" onclick="executeCommand()">Run</button>
+        </div>
+      </div>
+
+      <!-- Proxy management (dev UI) -->
+      <div style="margin-top:12px;padding:12px;border-radius:8px;border:2px solid #FFD700;background:rgba(0,0,0,0.04);margin-bottom:12px">
+        <div style="font-weight:800;color:#FFD700;margin-bottom:8px">🛡️ Proxy Management</div>
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <input id="newProxyInput" placeholder="http://localhost:3000/proxy?url=" style="flex:1;padding:8px;border-radius:6px;background:#111;border:1px solid #666;color:#fff"/>
+          <button class="filter-btn" onclick="addProxyFromInput()">Add Proxy</button>
+        </div>
+        <div id="proxyListUI" style="color:#fff;font-size:13px">Loading proxies...</div>
+        <div style="margin-top:8px;color:#ddd;font-size:12px">Commands: addproxy, removeproxy, listproxies, tryproxies, setproxy (see help)</div>
+      </div>
+
+      <!-- Visitor list & ban controls -->
+      <div style="margin-top:12px;padding:12px;border-radius:8px;border:2px solid #FFD700;background:rgba(0,0,0,0.04)">
+        <div style="font-weight:800;color:#FFD700;margin-bottom:8px">🔐 Visitors (local record)</div>
+        <div id="visitorInfo" style="color:#fff;margin-bottom:8px">Loading visitor info...</div>
+        <div id="visitorListUI" class="visitor-list" style="margin-bottom:8px"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="filter-btn" onclick="changeVisitorName()">Change Name</button>
+          <button class="filter-btn" onclick="deleteVisitorName()">Delete Name</button>
+          <button class="filter-btn" onclick="clearVisitorRecords()">Clear Records</button>
+          <button class="filter-btn" onclick="devBanVisitor()">Ban Visitor</button>
+          <button class="filter-btn" onclick="devUnbanVisitor()">Unban Visitor</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal for games -->
+  <div id="modal" aria-hidden="true">
+    <div id="modal-content">
+      <div class="modal-controls">
+        <button class="control-btn" onclick="closeModal()">✕ Close</button>
+        <button class="control-btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+      </div>
+      <iframe id="game-iframe" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <div id="embedFallback" class="embed-fallback" role="alert">
+    <div id="fallbackMessage" style="margin-bottom:10px"></div>
+    <div class="proxy-options" id="proxyOptions"></div>
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:10px">
+      <a id="openExternal" style="background:#FFD700;color:#8B0000;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:700" target="_blank" rel="noopener">Open in new tab</a>
+      <button onclick="closeEmbedFallback()" style="padding:8px 12px;border-radius:8px;border:2px solid #FFD700;background:transparent;color:#FFD700">Close</button>
+    </div>
+  </div>
+
+  <!-- Developer login overlay -->
+  <div id="devLoginOverlay" class="dev-login-overlay" style="display:none">
+    <div class="dev-login-box" role="dialog" aria-modal="true" aria-labelledby="dev-title">
+      <div id="dev-title" style="font-weight:800;font-size:1rem">🔒 DEVELOPER ACCESS</div>
+      <input id="devPassword" class="dev-input" type="password" placeholder="Enter developer password" onkeypress="if(event.key==='Enter') checkDevPassword()" />
+      <button class="dev-submit-btn" onclick="checkDevPassword()">UNLOCK</button>
+      <div id="devError" class="dev-error"></div>
+      <div style="margin-top:8px;color:#ddd;font-size:0.9rem">Client-side password only. Use the console command <code>setpw &lt;newpw&gt;</code> to change locally.</div>
+    </div>
+  </div>
+
+  <!-- Name prompt overlay (shown on first join if no name saved) -->
+  <div id="namePromptOverlay" class="name-prompt-overlay" style="display:none">
+    <div class="name-prompt-box" role="dialog" aria-modal="true" aria-labelledby="name-prompt-title">
+      <div id="name-prompt-title" style="font-weight:800;font-size:1rem;color:#FFD700">Welcome — Enter Your Name</div>
+      <div style="color:#ddd;margin-top:8px">Please enter a name. This will be used for the ban system and saved locally.</div>
+      <input id="userNameInput" class="name-input" placeholder="Your name..." onkeypress="if(event.key==='Enter') saveVisitorName()" />
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+        <button class="tab-btn" onclick="saveVisitorName()">Save</button>
+        <button class="tab-btn" onclick="guestVisitor()">Play as Guest</button>
+      </div>
+      <div style="color:#ffb3b3;margin-top:8px;font-size:0.9rem">If you are banned, you will not be able to play until unbanned by a developer.</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

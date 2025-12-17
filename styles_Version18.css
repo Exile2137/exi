@@ -1,0 +1,82 @@
+/* Core layout & theme (extracted from original inline styles) */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height: 100%; }
+body {
+  background: linear-gradient(135deg,#0a3d0a 0%,#1a0a0a 50%,#0a0a3d 100%);
+  color: #fff;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  min-height:100vh;
+}
+
+header { padding: 18px; text-align: center; border-bottom: 3px solid #FFD700; background: rgba(139,0,0,0.65); position: sticky; top: 0; z-index: 200; }
+h1 { font-size: 1.9rem; margin-bottom: 6px; background: linear-gradient(45deg,#ff0000,#00ff00,#FFD700); -webkit-background-clip:text; color: transparent; animation: gradient 4s ease infinite; }
+@keyframes gradient { 0% { background-position: 0% 50% } 50% { background-position: 100% 50% } 100% { background-position: 0% 50% } }
+.subtitle { color:#FFD700; font-size:0.95rem; }
+
+.container { max-width: 1300px; margin: 18px auto; padding: 0 14px; }
+.tabs { display:flex; gap:10px; justify-content:center; margin-bottom:18px; flex-wrap:wrap; }
+.tab-btn { padding:10px 16px; border-radius:12px; border:2px solid #FFD700; background:linear-gradient(145deg,#8B0000,#006400); color:#fff; cursor:pointer; font-weight:700; }
+.tab-btn.active { background:linear-gradient(145deg,#FFD700,#FFA500); color:#8B0000; transform:scale(1.02); }
+
+.stats { text-align:center; padding:12px; border-radius:12px; border:3px solid #FFD700; background:linear-gradient(145deg, rgba(139,0,0,0.06), rgba(0,100,0,0.06)); margin-bottom:14px; }
+.stat-number { font-size:1.6rem; font-weight:800; background:linear-gradient(45deg,#ff0000,#00ff00,#FFD700); -webkit-background-clip:text; color:transparent; }
+
+#searchBar { width:90%; max-width:680px; display:block; margin:12px auto; padding:10px 14px; border-radius:24px; border:3px solid #FFD700; background: rgba(255,255,255,0.04); color:#fff; }
+
+.filter-buttons { display:flex; gap:8px; justify-content:center; margin:12px 0; flex-wrap:wrap; }
+.filter-btn { padding:8px 12px; border-radius:20px; border:2px solid #FFD700; background:linear-gradient(145deg, rgba(139,0,0,0.45), rgba(0,100,0,0.45)); color:#fff; cursor:pointer; font-weight:700; }
+.filter-btn.active { background:linear-gradient(145deg,#FFD700,#FFA500); color:#8B0000; transform:translateY(-2px); }
+
+.games-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap:12px; margin-top:12px; }
+.category { margin:28px 0; }
+.category-header { display:flex; align-items:center; gap:12px; margin-bottom:12px; padding-bottom:8px; border-bottom:3px solid #FFD700; }
+.category-title { color:#FFD700; font-weight:800; font-size:1.2rem; }
+
+.game-card { padding:14px; border-radius:12px; border:2px solid #FFD700; background:linear-gradient(145deg, rgba(139,0,0,0.05), rgba(0,100,0,0.05)); cursor:pointer; transition: transform .2s, box-shadow .2s; display:flex; flex-direction:column; align-items:center; text-align:center; }
+.game-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+.game-icon { font-size:34px; margin-bottom:8px; }
+.game-card h3 { color:#FFD700; font-size:0.98rem; margin-top:6px; }
+
+.show-more { margin-top:12px; padding:10px 12px; border-radius:10px; border:2px dashed rgba(255,215,0,0.3); color:#FFD700; background:transparent; cursor:pointer; }
+
+/* modal */
+#modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.98); z-index:10000; }
+#modal-content { position:relative; width:100%; height:100%; }
+#game-iframe { width:100%; height:100%; border:none; background:#000; }
+.modal-controls { position:fixed; top:12px; right:12px; display:flex; gap:8px; z-index:10001; }
+.control-btn { padding:10px 12px; border-radius:8px; background:linear-gradient(145deg,#8B0000,#006400); color:#FFD700; border:2px solid #FFD700; cursor:pointer; }
+
+.embed-fallback { display:none; position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); background:#111; color:#FFD700; padding:14px; border-radius:10px; border:2px solid #FFD700; z-index:10002; max-width:92%; text-align:center; }
+.proxy-options { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:10px; }
+
+/* unblocker */
+.unblocker-card { padding:12px; border-radius:12px; border:3px solid #FFD700; background:linear-gradient(145deg, rgba(139,0,0,0.04), rgba(0,100,0,0.04)); margin-bottom:16px; }
+#proxyFrame { width:100%; height:600px; border-radius:10px; border:3px solid #FFD700; display:none; }
+
+/* dev login */
+.dev-login-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:20000; align-items:center; justify-content:center; }
+.dev-login-box { background:linear-gradient(145deg,#222,#333); padding:16px; border-radius:12px; border:3px solid #FFD700; color:#FFD700; width:380px; max-width:94%; text-align:center; }
+.dev-input { width:100%; padding:10px; border-radius:8px; border:2px solid #FFD700; background:rgba(0,0,0,0.35); color:white; margin-top:10px; }
+.dev-submit-btn { margin-top:10px; padding:10px 14px; border-radius:8px; background:#FFD700; color:#8B0000; border:none; cursor:pointer; font-weight:700; }
+.dev-error { height:20px; color:#ff8b8b; margin-top:8px; }
+
+/* console */
+.dev-console { max-height:420px; overflow:auto; padding:12px; border-radius:8px; background:rgba(0,0,0,0.18); border:1px solid rgba(255,215,0,0.06); white-space:pre-wrap; }
+
+.terminal-input { display:flex; gap:8px; margin-top:10px; }
+.terminal-input input { flex:1; padding:8px; border-radius:6px; border:1px solid #666; background:#111; color:#fff; }
+
+/* visitor list */
+.visitor-list { margin-top:8px; color:#fff; font-size:13px; display:flex; flex-direction:column; gap:6px; max-height:160px; overflow:auto; padding:6px; border-radius:6px; background:rgba(0,0,0,0.06); }
+
+/* name prompt overlay */
+.name-prompt-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:21000; align-items:center; justify-content:center; }
+.name-prompt-box { background:linear-gradient(145deg,#111,#222); padding:18px; border-radius:12px; border:3px solid #FFD700; color:#FFD700; width:380px; max-width:94%; text-align:center; }
+.name-input { width:100%; padding:10px; border-radius:8px; border:2px solid #FFD700; background:rgba(0,0,0,0.35); color:white; margin-top:10px; }
+
+@media (max-width:768px) {
+  .games-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  h1 { font-size:1.5rem; }
+}
